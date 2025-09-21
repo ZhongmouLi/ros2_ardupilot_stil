@@ -25,11 +25,11 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 
-# Install Ardupilot pkgs specified by /setup/ubuntu.sh
-COPY ardupilot/Tools/environment_install/install-prereqs-ubuntu.sh /setup/install-prereqs-ubuntu.sh
+# # Install Ardupilot pkgs specified by /setup/ubuntu.sh
+# COPY ardupilot/Tools/environment_install/install-prereqs-ubuntu.sh /setup/install-prereqs-ubuntu.sh
 
-RUN ls -l /setup && cat /setup/install-prereqs-ubuntu.sh && \
-    chmod +x /setup/install-prereqs-ubuntu.sh
+# RUN ls -l /setup && cat /setup/install-prereqs-ubuntu.sh && \
+#     chmod +x /setup/install-prereqs-ubuntu.sh
 
 # Create non-root user with home directory
 RUN useradd -m -s /bin/bash ardupilotros2 \
@@ -46,23 +46,24 @@ ENV USER=ardupilotros2 \
     HOME=/home/ardupilotros2 \
     SKIP_AP_COMPLETION_ENV=1
 
-RUN /setup/install-prereqs-ubuntu.sh -y
+# RUN /setup/install-prereqs-ubuntu.sh -y
 
 
 # Set correct permissions for home directory
-RUN mkdir -p /home/ardupilotros2/ros2_ws/src && \
-    chown -R ardupilotros2:ardupilotros2 /home/ardupilotros2/ros2_ws && \
-    chmod -R 755 /home/ardupilotros2/ros2_ws
+# RUN mkdir -p /home/ardupilotros2/ros2_ws/src && \
+#     chown -R ardupilotros2:ardupilotros2 /home/ardupilotros2/ros2_ws && \
+#     chmod -R 755 /home/ardupilotros2/ros2_ws
 
-# COPY ardupilot /home/ardupilotros2/ardupilot
+# # COPY ardupilot /home/ardupilotros2/ardupilot
 
-# Set up ros2_ws workspace and fix ownership
+# # Set up ros2_ws workspace and fix ownership
+# RUN mkdir -p /home/ardupilotros2/ros2_ws/src && \
+#     chown -R ardupilotros2:ardupilotros2 /home/ardupilotros2/ros2_ws
+
+
+
 RUN mkdir -p /home/ardupilotros2/ros2_ws/src && \
     chown -R ardupilotros2:ardupilotros2 /home/ardupilotros2/ros2_ws
-
-
-
-
 # Set working directory inside the user's home
 WORKDIR /home/ardupilotros2
 
