@@ -41,6 +41,19 @@ RUN pip3 install --no-cache-dir -U \
     future lxml pexpect empy==3.3.4 pymavlink pyserial pyudev \
     matplotlib geocoder geopy pyproj dronekit mavproxy
 
+# Install mavproxy modules map and console
+
+RUN apt update && apt install -y \
+    libsdl2-2.0-0 \
+    libgtk-3-0 \
+    libnotify4 \
+    libgstreamer1.0-0 \
+    libgstreamer-plugins-base1.0-0 \
+    libsdl2-2.0-0 \
+    libsecret-1-0
+
+RUN pip3 install matplotlib opencv-python PyYAML pyserial prompt_toolkit \
+    -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04 wxPython
 
 # Create non-root user ardupilotros2 with home directory
 RUN useradd -m -s /bin/bash ardupilotros2 \
