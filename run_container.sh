@@ -12,11 +12,11 @@ Ardupilot_SRC_DIR="${SCRIPT_DIR}/ardupilot"
 echo "Ardupilot Source Dir: $Ardupilot_SRC_DIR"
 
 docker run -it --rm --privileged \
-            -v "${Ardupilot_SRC_DIR}:/home/ardupilotros2/ardupilot:rw" \
+            -v "${Ardupilot_SRC_DIR}:/home/ardupilotros2/ros2_ws/src/ardupilot:rw" \
             -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
             -e ROS_DOMAIN_ID=132\
             -e DISPLAY=:0 \
             --network host \
-            --name=ros2_px4 \
+            --name=ros2_ardupilot \
              ros2_ardupilot:latest bash
 
