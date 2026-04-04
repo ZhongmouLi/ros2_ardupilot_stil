@@ -94,11 +94,6 @@ ENV PATH="${HOME}/ros2_ws/src/Micro-XRCE-DDS-Gen/scripts:${PATH}"
 # Copy ardupilot with correct ownership using --chown flag
 COPY --chown=ardupilotros2:ardupilotros2 ardupilot ./src/ardupilot
 
-# Build ardupilot
-RUN cd ./src/ardupilot \
-    && ./waf distclean \
-    && ./waf configure --board sitl --enable-dds \
-    && ./waf copter
 
 ENV PATH="${HOME}/ros2_ws/src/ardupilot/Tools/autotest:${PATH}"
 ENV PATH="${HOME}/ros2_ws/src/ardupilot/build/sitl/bin:${PATH}"
